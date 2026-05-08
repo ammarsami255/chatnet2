@@ -28,6 +28,16 @@ DEFAULT_HOST = "127.0.0.1"
 PORT = 12000
 ENCODING = "utf-8"
 
+# Thread-safe output lock
+_print_lock = threading.Lock()
+
+
+def _sync_print(*args, **kwargs) -> None:
+    """Thread-safe print wrapper."""
+    with _print_lock:
+        print(*args, **kwargs)
+
+
 class ChatClient:
     def __init__(self, host: str) -> None:
         self.host = host
@@ -79,32 +89,32 @@ class ChatClient:
             self.sock.settimeout(30)
             self.sock.connect((self.host, PORT))
         except OSError as e:
-            print(f"[client] Connect failed: {e}")
+            _sync_print(f"[client] Connect failed: {e}")
             return False
 
         welcome = self._recv_line()
         if welcome is None:
-            print("[client] Closed before greeting.")
+            _sync_print("[client] Closed before greeting.")
             return False
-        print(welcome)
+        _sync_print(welcome)
         if "409" in welcome and "Conflict" in welcome:
             return False
 
         try:
             self.sock.sendall((username.strip() + "\n").encode(ENCODING))
         except OSError as e:
-            print(f"[client] Username send failed: {e}")
+            _sync_print(f"[client] Username send failed: {e}")
             return False
 
         ack = self._recv_line()
         if ack is None:
-            print("[client] Server closed during registration.")
+            _sync_print("[client] Server closed during registration.")
             return False
         if "409" in ack and "Conflict" in ack:
-            print(ack)
-            print("[client] That nickname is already online — choose another name.")
+            _sync_print(ack)
+            _sync_print("[client] That nickname is already online — choose another name.")
             return False
-        print(ack)
+        _sync_print(ack)
         return True
 
     def recv_loop(self) -> None:
@@ -115,13 +125,13 @@ class ChatClient:
                 with self._rx_lock:
                     line = self._recv_line()
                 if line is None:
-                    print("\n[client] Server closed connection.")
+                    _sync_print("\n[client] Server closed connection.")
                     break
-                print(line)
+                _sync_print(line)
             except OSError:
                 break
             except Exception as e:
-                print(f"[client] Receiver error: {e}")
+                _sync_print(f"[client] Receiver error: {e}")
                 break
 
     def send_chat(self, text: str) -> None:
@@ -136,12 +146,12 @@ class ChatClient:
             line = self._recv_line()
             t1 = time.perf_counter()
         if line is None:
-            print("[client] /ping: empty response.")
+            _sync_print("[client] /ping: empty response.")
             return
         if line.startswith("PONG"):
-            print(f"[client] /ping RTT ≈ {(t1 - t0) * 1000:.3f} ms — {line}")
+            _sync_print(f"[client] /ping RTT ≈ {(t1 - t0) * 1000:.3f} ms — {line}")
         else:
-            print(f"[client] /ping: unexpected {line!r}")
+            _sync_print(f"[client] /ping: unexpected {line!r}")
 
     def cmd_throughput(self, nbytes: int) -> None:
         nbytes = max(0, min(int(nbytes), 50_000_000))
@@ -149,12 +159,12 @@ class ChatClient:
             self.sock.sendall(f"/throughput {nbytes}\n".encode(ENCODING))
             header = self._recv_line()
             if header is None or not header.startswith("THROUGHPUT_START:"):
-                print(f"[client] /throughput header error: {header!r}")
+                _sync_print(f"[client] /throughput header error: {header!r}")
                 return
             try:
                 size = int(header.split(":", 1)[1].strip())
             except (ValueError, IndexError):
-                print(f"[client] /throughput bad header: {header!r}")
+                _sync_print(f"[client] /throughput bad header: {header!r}")
                 return
 
             start_time = time.time()
@@ -162,12 +172,12 @@ class ChatClient:
             end_time = time.time()
 
         if payload is None or len(payload) != size:
-            print("[client] /throughput: short read.")
+            _sync_print("[client] /throughput: short read.")
             return
 
         dt = max(end_time - start_time, 1e-12)
         speed_kbps = (size * 8) / dt / 1000
-        print(f"[client] Throughput: {speed_kbps:.2f} kbps")
+        _sync_print(f"[client] Throughput: {speed_kbps:.2f} kbps")
 
     def close(self) -> None:
         self._rx_alive.clear()
@@ -185,7 +195,7 @@ class ChatClient:
 
 def main() -> None:
     host = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_HOST
-    print(f"[client] Target {host}:{PORT}")
+    _sync_print(f"[client] Target {host}:{PORT}")
     username = input("Username: ").strip() or "anon"
 
     client = ChatClient(host)
@@ -196,7 +206,7 @@ def main() -> None:
     rx_thread = threading.Thread(target=client.recv_loop, daemon=True)
     rx_thread.start()
 
-    print("Commands: /ping, /throughput <bytes>, /quit")
+    _sync_print("Commands: /ping, /throughput <bytes>, /quit")
     try:
         while client.sock:
             line = input()
@@ -222,7 +232,7 @@ def main() -> None:
                 try:
                     n = int(line.split(maxsplit=1)[1].strip())
                 except (ValueError, IndexError):
-                    print("usage: /throughput <integer_bytes>")
+                    _sync_print("usage: /throughput <integer_bytes>")
                     continue
                 client._rx_alive.clear()
                 rx_thread.join(timeout=0.25)
@@ -237,10 +247,10 @@ def main() -> None:
             try:
                 client.send_chat(line)
             except OSError as e:
-                print(f"[client] send failed: {e}")
+                _sync_print(f"[client] send failed: {e}")
                 break
     except (KeyboardInterrupt, EOFError):
-        print("\nLeave.")
+        _sync_print("\nLeave.")
     finally:
         client.close()
 
