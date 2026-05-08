@@ -1,0 +1,168 @@
+
+[19:02:31] Ready — press Start Server (listening on 0.0.0.0:12000).
+[19:02:42] [accept-loop] Listening for TCP clients…
+[19:02:42] Listening thread started (0.0.0.0:12000).
+[19:04:20] [accept] New TCP connection from 127.0.0.1:50061 (dispatching handle_client).
+[19:04:20] [CONNECT] Client 1111 joined from 127.0.0.1:50061
+[19:04:20] [Diagnostics] SET_UDP_PORT `1111` => 49709
+[19:04:59] Ready — press Start Server (listening on 0.0.0.0:12000).
+[19:05:23] [accept] New TCP connection from 127.0.0.1:50069 (dispatching handle_client).
+[19:05:23] [CONNECT] Client 5555 joined from 127.0.0.1:50069
+[19:05:23] [Diagnostics] SET_UDP_PORT `5555` => 58757
+[19:05:41] [CHAT] 5555: @1111
+[19:05:45] [SMTP] Notification sent for '@1111'
+[19:06:02] [CHAT] 1111: @5555
+[19:06:06] [SMTP] Notification sent for '@5555'
+[19:07:29] [CHAT] 1111: @5555
+[19:07:32] [SMTP] Notification sent for '@5555'
+[19:12:14] [Diagnostics] Client '1111' testing /throughput.
+[19:12:20] [Diagnostics] Client '1111' requested /ping. Responded.
+[19:12:37] [DISCONNECT] Client 1111 left the room
+[19:12:47] Ready — press Start Server (listening on 0.0.0.0:12000).
+[19:13:01] [accept-loop] Listening for TCP clients…
+[19:13:01] Listening thread started (0.0.0.0:12000).
+[19:13:55] [accept] New TCP connection from 127.0.0.1:63998 (dispatching handle_client).
+[19:13:55] [CONNECT] Client 1111 joined from 127.0.0.1:63998
+[19:13:55] [Diagnostics] SET_UDP_PORT `1111` => 62337
+[19:24:37] [CHAT] 1111: @6565
+[19:40:09] [DISCONNECT] Client 1111 left the room
+[19:40:22] Ready — press Start Server (listening on 0.0.0.0:12000).
+[19:40:31] [accept-loop] Listening for TCP clients…
+[19:40:31] Listening thread started (0.0.0.0:12000).
+[19:41:11] [accept] New TCP connection from 127.0.0.1:50500 (dispatching handle_client).
+[19:41:11] [CONNECT] Client 1111 joined from 127.0.0.1:50500
+[19:41:11] [Diagnostics] SET_UDP_PORT `1111` => 51935
+[19:41:40] Ready — press Start Server (listening on 0.0.0.0:12000).
+[19:42:10] [accept] New TCP connection from 127.0.0.1:58918 (dispatching handle_client).
+[19:42:10] [CONNECT] Client 5555 joined from 127.0.0.1:58918
+[19:42:10] [Diagnostics] SET_UDP_PORT `5555` => 49848
+[19:43:02] Ready — press Start Server (listening on 0.0.0.0:12000).
+[19:43:20] Ready — press Start Server (listening on 0.0.0.0:12000).
+[19:43:43] [accept] New TCP connection from 127.0.0.1:53084 (dispatching handle_client).
+[19:43:43] [CONNECT] Client 6666 joined from 127.0.0.1:53084
+[19:43:43] [Diagnostics] SET_UDP_PORT `6666` => 61204
+[19:43:57] [Diagnostics] Client '6666' requested /ping. Responded.
+[19:43:57] [Diagnostics] Client '6666' requested /ping. Responded.
+[19:44:13] [CHAT] 6666: @5555 @
+[19:44:16] [SMTP] Notification sent for '@5555'
+[19:45:29] [Diagnostics] GET_UDP_ADDR `5555` → 127.0.0.1:49848 (queried by `1111`)
+[20:37:08] Ready — press Start Server (listening on 0.0.0.0:12000).
+[20:37:19] [accept-loop] Listening for TCP clients…
+[20:37:19] Listening thread started (0.0.0.0:12000).
+[20:38:30] [accept] New TCP connection from 127.0.0.1:64637 (dispatching handle_client).
+[20:38:30] [CONNECT] Client 1111 joined from 127.0.0.1:64637
+[20:38:30] [Diagnostics] SET_UDP_PORT `1111` => 58161
+[20:44:22] [accept] New TCP connection from 127.0.0.1:54083 (dispatching handle_client).
+[20:44:22] [CONNECT] Client user1 joined from 127.0.0.1:54083
+[20:44:22] [Diagnostics] SET_UDP_PORT `user1` => 55001
+[20:44:22] [accept] New TCP connection from 127.0.0.1:54084 (dispatching handle_client).
+[20:44:22] [CONNECT] Client user2 joined from 127.0.0.1:54084
+[20:44:22] [Diagnostics] SET_UDP_PORT `user2` => 55002
+[20:44:22] [CHAT] user1: hello @user2 from user1
+[20:44:22] [SMTP] Notification failed for '@user2': module 'ssl' has no attribute 'wrap_socket'
+[20:44:24] [DISCONNECT] Client user1 left the room
+[20:44:24] [DISCONNECT] Client user2 left the room
+[20:46:32] [accept] New TCP connection from 127.0.0.1:56715 (dispatching handle_client).
+[20:46:32] [CONNECT] Client sm1 joined from 127.0.0.1:56715
+[20:46:32] [Diagnostics] SET_UDP_PORT `sm1` => 56001
+[20:46:32] [accept] New TCP connection from 127.0.0.1:56716 (dispatching handle_client).
+[20:46:32] [CONNECT] Client sm2 joined from 127.0.0.1:56716
+[20:46:32] [Diagnostics] SET_UDP_PORT `sm2` => 56002
+[20:46:32] [CHAT] sm1: hello @sm2 smoke check
+[20:46:32] [SMTP] Notification failed for '@sm2': module 'ssl' has no attribute 'wrap_socket'
+[20:46:34] [DISCONNECT] Client sm1 left the room
+[20:46:34] [DISCONNECT] Client sm2 left the room
+[20:47:33] [accept] New TCP connection from 127.0.0.1:49531 (dispatching handle_client).
+[20:47:33] [CONNECT] Client sm3 joined from 127.0.0.1:49531
+[20:47:33] [Diagnostics] SET_UDP_PORT `sm3` => 56101
+[20:47:33] [accept] New TCP connection from 127.0.0.1:49532 (dispatching handle_client).
+[20:47:33] [CONNECT] Client sm4 joined from 127.0.0.1:49532
+[20:47:33] [Diagnostics] SET_UDP_PORT `sm4` => 56102
+[20:47:33] [CHAT] sm3: hello @sm4 smtp retest
+[20:47:33] [SMTP] Notification failed for '@sm4': module 'ssl' has no attribute 'wrap_socket'
+[20:47:35] [DISCONNECT] Client sm3 left the room
+[20:47:35] [broadcast] failed for `sm4`: [WinError 10058] A request to send or receive data was disallowed because the socket had already been shut down in that direction with a previous shutdown call
+[20:47:35] [DISCONNECT] Client sm4 left the room
+[20:48:16] [accept] New TCP connection from 127.0.0.1:60517 (dispatching handle_client).
+[20:48:16] [CONNECT] Client sm5 joined from 127.0.0.1:60517
+[20:48:16] [Diagnostics] SET_UDP_PORT `sm5` => 56201
+[20:48:16] [accept] New TCP connection from 127.0.0.1:60518 (dispatching handle_client).
+[20:48:16] [CONNECT] Client sm6 joined from 127.0.0.1:60518
+[20:48:16] [Diagnostics] SET_UDP_PORT `sm6` => 56202
+[20:48:16] [CHAT] sm5: hello @sm6 smtp retest2
+[20:48:16] [SMTP] Notification failed for '@sm6': module 'ssl' has no attribute 'wrap_socket'
+[20:48:18] [DISCONNECT] Client sm5 left the room
+[20:48:18] [broadcast] failed for `sm6`: [WinError 10058] A request to send or receive data was disallowed because the socket had already been shut down in that direction with a previous shutdown call
+[20:48:18] [DISCONNECT] Client sm6 left the room
+[21:17:55] Ready — press Start Server (listening on 0.0.0.0:12000).
+[21:18:20] [accept-loop] Listening for TCP clients…
+[21:18:20] Listening thread started (0.0.0.0:12000).
+[21:19:16] [accept] New TCP connection from 127.0.0.1:55485 (dispatching handle_client).
+[21:19:16] [CONNECT] Client 1111 joined from 127.0.0.1:55485
+[21:19:16] [Diagnostics] SET_UDP_PORT `1111` => 55406
+[21:19:25] [Diagnostics] Client '1111' requested /ping. Responded.
+[21:19:34] [Diagnostics] Client '1111' testing /throughput.
+[21:20:25] Ready — press Start Server (listening on 0.0.0.0:12000).
+[21:23:08] [accept] New TCP connection from 127.0.0.1:54371 (dispatching handle_client).
+[21:23:08] [CONNECT] Client 5555 joined from 127.0.0.1:54371
+[21:23:08] [Diagnostics] SET_UDP_PORT `5555` => 51359
+[21:23:33] [CHAT] 5555: @1111
+[21:23:35] [SMTP] Notification sent for '@1111'
+[21:26:08] [Diagnostics] GET_UDP_ADDR `5555` → 127.0.0.1:51359 (queried by `1111`)
+[21:39:39] Ready — press Start Server (listening on 0.0.0.0:12000).
+[21:39:42] [accept-loop] Listening for TCP clients…
+[21:39:42] Listening thread started (0.0.0.0:12000).
+[21:40:21] [accept] New TCP connection from 127.0.0.1:65519 (dispatching handle_client).
+[21:40:21] [CONNECT] Client 1111 joined from 127.0.0.1:65519
+[21:40:21] [Diagnostics] SET_UDP_PORT `1111` => 60207
+[21:41:10] [DISCONNECT] Client 1111 left the room
+[21:41:10] [accept] New TCP connection from 127.0.0.1:57797 (dispatching handle_client).
+[21:41:10] [CONNECT] Client 5555 joined from 127.0.0.1:57797
+[21:41:10] [Diagnostics] SET_UDP_PORT `5555` => 60207
+[21:41:13] [DISCONNECT] Client 5555 left the room
+[23:58:34] Ready — press Start Server (listening on 0.0.0.0:12000).
+[23:58:44] [accept-loop] Listening for TCP clients…
+[23:58:44] Listening thread started (0.0.0.0:12000).
+[23:59:13] [accept] New TCP connection from 127.0.0.1:59745 (dispatching handle_client).
+[23:59:13] [CONNECT] Client 1111 joined from 127.0.0.1:59745
+[23:59:13] [Diagnostics] SET_UDP_PORT `1111` => 53040
+[23:59:26] Ready — press Start Server (listening on 0.0.0.0:12000).
+[23:59:51] [accept] New TCP connection from 127.0.0.1:60623 (dispatching handle_client).
+[23:59:51] [CONNECT] Client 5555 joined from 127.0.0.1:60623
+[23:59:51] [Diagnostics] SET_UDP_PORT `5555` => 60703
+[00:00:11] Ready — press Start Server (listening on 0.0.0.0:12000).
+[00:00:34] [accept] New TCP connection from 127.0.0.1:49945 (dispatching handle_client).
+[00:00:34] [CONNECT] Client 6666 joined from 127.0.0.1:49945
+[00:00:34] [Diagnostics] SET_UDP_PORT `6666` => 50061
+[00:00:55] [CHAT] 5555: hi /1111
+[00:01:04] [CHAT] 5555: /1111 hi
+[00:50:18] [Diagnostics] Client '1111' requested /ping. Responded.
+[00:50:29] [Diagnostics] Client '1111' testing /throughput.
+[01:25:39] [Diagnostics] GET_UDP_ADDR `6666` → 127.0.0.1:50061 (queried by `1111`)
+[01:37:49] [DISCONNECT] Client 5555 left the room
+[01:37:49] [accept] New TCP connection from 127.0.0.1:57029 (dispatching handle_client).
+[01:37:49] [CONNECT] Client mostafa joined from 127.0.0.1:57029
+[01:37:49] [Diagnostics] SET_UDP_PORT `mostafa` => 60703
+[11:57:32] Ready — press Start Server (listening on 0.0.0.0:12000).
+[11:57:44] [accept-loop] Listening for TCP clients…
+[11:57:44] Listening thread started (0.0.0.0:12000).
+[19:28:26] Ready — press Start Server (listening on 0.0.0.0:12000).
+[19:28:29] [accept-loop] Listening for TCP clients…
+[19:28:29] Listening thread started (0.0.0.0:12000).
+[19:28:33] [accept-loop] Stopped.
+[19:28:33] Server stopped.
+[19:28:40] [accept-loop] Listening for TCP clients…
+[19:28:40] Listening thread started (0.0.0.0:12000).
+[19:32:47] [accept-loop] Stopped.
+[19:32:47] Server stopped.
+[19:32:52] [accept-loop] Listening for TCP clients…
+[19:32:52] Listening thread started (0.0.0.0:12000).
+[19:35:07] Ready — press Start Server (listening on 0.0.0.0:12000).
+[19:35:12] [accept-loop] Listening for TCP clients…
+[19:35:12] Listening thread started (0.0.0.0:12000).
+[19:35:30] [accept] New TCP connection from 192.168.1.12:58280 (dispatching handle_client).
+[19:35:30] [CONNECT] Client Ammar joined from 192.168.1.12:58280
+[19:35:30] [Diagnostics] SET_UDP_PORT `Ammar` => 60611
+[19:35:34] [Diagnostics] Client 'Ammar' requested /ping. Responded.
+[19:35:42] [Diagnostics] Client 'Ammar' testing /throughput.
+[19:35:57] [CHAT] Ammar: a
